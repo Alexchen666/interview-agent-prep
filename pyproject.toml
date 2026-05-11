@@ -1,0 +1,15 @@
+[project]
+name = "interview-prep-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.18",
+    "langchain-anthropic>=1.4.3",
+    "langchain-community>=0.4.1",
+    "langgraph>=1.1.10",
+    "pypdf>=6.11.0",
+    "python-dotenv>=1.2.2",
+    "tavily-python>=0.7.24",
+]
