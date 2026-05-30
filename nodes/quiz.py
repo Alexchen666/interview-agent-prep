@@ -9,12 +9,12 @@ def quiz_node(state: InterviewState) -> dict:
     print(f"Question {idx + 1} of {len(state['questions'])} [{q['type'].upper()}]")
     print(f"Topic: {q['topic']}")
     print(f"\n{q['question']}\n")
-    print("Your answer (press Enter on a blank line when done):")
+    print("Your answer (press Enter twice on a blank line when done):")
 
     lines = []
     while True:
         line = input()
-        if line == "" and lines:
+        if line == "" and lines and lines[-1] == "":
             break
         lines.append(line)
     user_answer = "\n".join(lines).strip()
