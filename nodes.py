@@ -1,7 +1,10 @@
+from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
 
 from state import InterviewState
 from tools.web_search import search_company
+
+load_dotenv()
 
 llm = ChatAnthropic(model="claude-opus-4-8")
 

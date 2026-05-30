@@ -41,4 +41,4 @@ class InterviewState(TypedDict):
     session_summary: str
 
     # --- Internal (ephemeral per quiz turn) ---
-    _current_answer: str
+    _current_answer: str | None
