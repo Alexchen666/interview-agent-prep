@@ -9,5 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
+# Project files
 .DS_Store
 .env
+data/
