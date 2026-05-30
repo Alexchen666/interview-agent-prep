@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-SESSIONS_DIR = Path(__file__).parent.parent / "data" / "sessions"
+SESSIONS_DIR = Path(__file__).parent.parent / "data"
 
 
 def read_cv(pdf_path: str) -> str:
