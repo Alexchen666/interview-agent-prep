@@ -42,6 +42,7 @@ def main():
         "answers":               [],
         "weak_areas":            [],
         "session_summary":       "",
+        "_current_answer":       None,
     })
 
     # Print final summary
