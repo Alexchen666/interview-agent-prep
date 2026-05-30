@@ -3,7 +3,7 @@ from langchain_anthropic import ChatAnthropic
 from state import InterviewState
 from tools.web_search import search_company
 
-llm = ChatAnthropic(model="claude-opus-4-5-20251101")
+llm = ChatAnthropic(model="claude-opus-4-8")
 
 
 # ── Node 1: Research ──────────────────────────────────────────────────────────

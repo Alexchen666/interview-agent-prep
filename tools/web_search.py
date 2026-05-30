@@ -2,11 +2,10 @@ import os
 
 from tavily import TavilyClient
 
-client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
-
 
 def search_company(company_name: str) -> str:
     """Search for company culture, news, and interview patterns."""
+    client = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
     queries = [
         f"{company_name} company culture engineering team",
         f"{company_name} interview process forward deployed engineer",
