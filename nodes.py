@@ -70,7 +70,10 @@ CV_HIGHLIGHTS:
 def generate_questions_node(state: InterviewState) -> dict:
     print("\n❓ Generating interview questions...")
     prompt = f"""
-Generate 6 interview questions for a Forward Deployed Engineer role at {state["company_name"]}.
+Generate 6 interview questions for the role described below at {state["company_name"]}.
+
+JOB DESCRIPTION:
+{state["job_description"]}
 
 JD Requirements: {state["jd_requirements"]}
 Candidate Highlights: {state["cv_highlights"]}
