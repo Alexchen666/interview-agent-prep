@@ -17,12 +17,12 @@ def main():
     company_name = input("\nCompany name (e.g. Mistral AI): ").strip()
     job_title = input("Job title (e.g. Forward Deployed Engineer): ").strip()
     print("\nPaste the job description below.")
-    print("Press Enter twice when done:\n")
+    print("Press Enter on a blank line when done:\n")
 
     lines = []
     while True:
         line = input()
-        if line == "" and lines and lines[-1] == "":
+        if line == "" and lines:
             break
         lines.append(line)
     job_description = "\n".join(lines).strip()

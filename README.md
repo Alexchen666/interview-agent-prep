@@ -66,7 +66,7 @@ API keys needed:
 uv run python main.py
 ```
 3. Enter the company name, job title, and paste the job description
-4. Answer each question in the terminal (press Enter twice to submit)
+4. Answer each question in the terminal (press Enter on a blank line to submit)
 5. Review your session summary and weak areas
 
 ## Session Persistence
