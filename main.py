@@ -14,6 +14,7 @@ def main():
     print("=" * 60)
 
     company_name = input("\nCompany name (e.g. Mistral AI): ").strip()
+    job_title = input("Job title (e.g. Senior Software Engineer): ").strip()
     print("\nPaste the job description below.")
     print("Press Enter twice when done:\n")
 
@@ -33,6 +34,7 @@ def main():
     final_state = app.invoke({
         "job_description":       job_description,
         "company_name":          company_name,
+        "job_title":             job_title,
         "cv_content":            cv_content,
         "company_research":      "",
         "jd_requirements":       [],

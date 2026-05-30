@@ -70,7 +70,7 @@ CV_HIGHLIGHTS:
 def generate_questions_node(state: InterviewState) -> dict:
     print("\n❓ Generating interview questions...")
     prompt = f"""
-Generate 6 interview questions for the role described below at {state["company_name"]}.
+Generate 6 interview questions for a {state["job_title"]} role at {state["company_name"]}.
 
 JOB DESCRIPTION:
 {state["job_description"]}
@@ -80,8 +80,8 @@ Candidate Highlights: {state["cv_highlights"]}
 
 Mix of:
 - 2 behavioural questions (past experience)
-- 2 technical questions (LLM/AI engineering)
-- 2 role-specific questions (FDE scenarios)
+- 2 technical questions (relevant to the role)
+- 2 role-specific questions (scenarios for a {state["job_title"]})
 
 For each question respond in this exact format:
 TYPE: behavioural|technical|role_specific

@@ -20,6 +20,7 @@ class InterviewState(TypedDict):
     # --- Input ---
     job_description: str
     company_name: str
+    job_title: str
     cv_content: str
 
     # --- Research ---
