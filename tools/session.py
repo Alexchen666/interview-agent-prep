@@ -1,28 +1,15 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
-from pypdf import PdfReader
-
 SESSIONS_DIR = Path(__file__).parent.parent / "data"
-
-
-def read_cv(pdf_path: str) -> str:
-    """Extract text content from CV PDF."""
-    reader = PdfReader(pdf_path)
-    text = ""
-    for page in reader.pages:
-        text += (page.extract_text() or "") + "\n"
-    return text.strip()
 
 
 def save_session(company_name: str, weak_areas: list, summary: str) -> None:
     """Persist session results for tracking progress over time."""
     SESSIONS_DIR.mkdir(exist_ok=True)
-    session_file = (
-        SESSIONS_DIR / f"{company_name.lower().replace(' ', '_')}.json"
-    )
+    session_file = SESSIONS_DIR / f"{company_name.lower().replace(' ', '_')}.json"
 
-    # Load existing sessions if any
     history = []
     if session_file.exists():
         with open(session_file) as f:
@@ -30,7 +17,7 @@ def save_session(company_name: str, weak_areas: list, summary: str) -> None:
 
     history.append(
         {
-            "timestamp": __import__("datetime").datetime.now().isoformat(),
+            "timestamp": datetime.now().isoformat(),
             "weak_areas": weak_areas,
             "summary": summary,
         }
@@ -43,9 +30,7 @@ def save_session(company_name: str, weak_areas: list, summary: str) -> None:
 
 def load_session_history(company_name: str) -> list:
     """Load past sessions for a company to track improvement."""
-    session_file = (
-        SESSIONS_DIR / f"{company_name.lower().replace(' ', '_')}.json"
-    )
+    session_file = SESSIONS_DIR / f"{company_name.lower().replace(' ', '_')}.json"
     if not session_file.exists():
         return []
     with open(session_file) as f:

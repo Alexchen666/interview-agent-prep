@@ -1,7 +1,8 @@
 from dotenv import load_dotenv
 
 from graph import build_graph
-from tools.file_reader import read_cv, save_session
+from tools.cv import read_cv
+from tools.session import save_session
 
 load_dotenv()
 

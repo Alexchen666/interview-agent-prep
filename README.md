@@ -5,13 +5,13 @@ A LangGraph-powered agent that researches a company, analyses a job description 
 ## Architecture
 
 ```
-[Input: JD + Company]
+[Input: JD + Company + Job Title]
         ↓
 [Research Node]      ← Tavily web search (company culture, news, interview patterns)
         ↓
 [Analyse Node]       ← Maps JD requirements against your CV
         ↓
-[Generate Node]      ← Creates 6 tailored questions (behavioural / technical / FDE)
+[Generate Node]      ← Creates 6 tailored questions (behavioural / technical / role-specific)
         ↓
 [Quiz Loop] ←──────────────────┐
         ↓                      │
@@ -23,31 +23,55 @@ A LangGraph-powered agent that researches a company, analyses a job description 
 [Summarise Node]     ← Identifies weak areas, saves session to disk
 ```
 
+## Project Structure
+
+```
+main.py          ← CLI entrypoint
+graph.py         ← LangGraph wiring
+state.py         ← InterviewState TypedDict
+llm.py           ← shared Anthropic LLM client
+nodes/
+  research.py    ← company web research
+  analyse.py     ← JD vs CV analysis
+  questions.py   ← question generation
+  quiz.py        ← interactive Q&A
+  evaluate.py    ← answer scoring and feedback
+  summary.py     ← session summary
+tools/
+  cv.py          ← PDF text extraction
+  search.py      ← Tavily company search
+  session.py     ← session persistence
+data/            ← CV PDF and saved sessions (gitignored)
+```
+
 ## Setup
 
+Requires [uv](https://docs.astral.sh/uv/).
+
 ```bash
-pip install -r requirements.txt
+uv sync
 cp .env.example .env
 # Fill in your API keys in .env
 ```
 
-Get a free Tavily API key at https://tavily.com
+API keys needed:
+- `ANTHROPIC_API_KEY` — [console.anthropic.com](https://console.anthropic.com)
+- `TAVILY_API_KEY` — [tavily.com](https://tavily.com) (free tier available)
 
 ## Usage
 
 1. Drop your CV PDF into `data/cv.pdf`
 2. Run:
 ```bash
-python main.py
+uv run python main.py
 ```
-3. Enter the company name and paste the job description
-4. Answer each question in the terminal
+3. Enter the company name, job title, and paste the job description
+4. Answer each question in the terminal (press Enter twice to submit)
 5. Review your session summary and weak areas
 
 ## Session Persistence
 
-Each session is saved to `data/sessions/<company_name>.json`.
-Re-run for the same company to track your improvement over time.
+Each session is saved to `data/<company_name>.json`. Re-run for the same company to build up a history and track improvement over time.
 
 ## Extending This Project
 
