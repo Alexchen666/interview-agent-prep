@@ -14,7 +14,7 @@ def main():
     print("=" * 60)
 
     company_name = input("\nCompany name (e.g. Mistral AI): ").strip()
-    job_title = input("Job title (e.g. Senior Software Engineer): ").strip()
+    job_title = input("Job title (e.g. Forward Deployed Engineer): ").strip()
     print("\nPaste the job description below.")
     print("Press Enter twice when done:\n")
 
