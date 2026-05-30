@@ -39,3 +39,6 @@ class InterviewState(TypedDict):
     # --- Session Output ---
     weak_areas: List[str]
     session_summary: str
+
+    # --- Internal (ephemeral per quiz turn) ---
+    _current_answer: str
