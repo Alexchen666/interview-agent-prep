@@ -18,5 +18,6 @@ def quiz_node(state: InterviewState) -> dict:
             break
         lines.append(line)
     user_answer = "\n".join(lines).strip()
+    print("\n⏳ Answer received, evaluating...")
 
     return {"_current_answer": user_answer}
