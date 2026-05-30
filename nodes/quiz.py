@@ -12,10 +12,15 @@ def quiz_node(state: InterviewState) -> dict:
     print("Your answer (press Enter twice when done):")
 
     lines = []
+    prev_empty = False
     while True:
         line = input()
-        if line == "" and lines and lines[-1] == "":
-            break
+        if line == "":
+            if prev_empty:
+                break
+            prev_empty = True
+        else:
+            prev_empty = False
         lines.append(line)
     user_answer = "\n".join(lines).strip()
     print("\n⏳ Answer received, evaluating...")
